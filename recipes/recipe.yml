@@ -19,6 +19,6 @@ modules:
   - type: os-release
     properties:
       PRETTY_NAME: MX-OS
-      VERSION_CODENAME: INFINITY
+      VERSION_CODENAME: SABLE
   - type: initramfs
   - type: signing

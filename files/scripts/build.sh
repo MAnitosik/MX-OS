@@ -53,8 +53,6 @@ dnf5 -y remove firefox
 dnf5 -y autoremove
 dnf5 -y clean all
 rm -rfv /etc/.gitkeep /usr/.gitkeep
-rm -rfv /var /boot
-mkdir -pv /boot /var
 
 mkdir -pv /usr/share/rescue-nerd
 wget -O /usr/share/rescue-nerd/ventoy.tar.gz https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-linux.tar.gz

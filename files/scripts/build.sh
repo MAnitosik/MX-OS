@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-set -oue pipefail
+set -xeuo pipefail
 
 dnf5 -y install dnf-plugins-core
 dnf5 -y install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-gpg-keys terra-release terra-release-extras terra-release-mesa # terra-release-nvidia # terra-release-multimedia
@@ -8,9 +8,8 @@ dnf5 -y copr enable ryanabx/cosmic-epoch
 dnf5 -y config-manager addrepo --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
 dnf5 -y copr enable bieszczaders/kernel-cachyos-lto
 dnf5 -y copr enable bieszczaders/kernel-cachyos-addons
-dnf5 -y --best --refresh --allow-vendor-change makecache
-dnf5 -y --best --refresh --allow-vendor-change distro-sync --allowerasing
-dnf5 -y --best --refresh --allow-vendor-change upgrade --allowerasing
+dnf5 -y --refresh --allow-vendor-change makecache
+dnf5 -y --refresh --allow-vendor-change distro-sync --allowerasing
 
 dnf5 -y --allow-vendor-change install --allowerasing cosmic-desktop
 
@@ -53,6 +52,9 @@ dnf5 -y --allow-vendor-change install --allowerasing --from-repo=copr:copr.fedor
 dnf5 -y remove firefox
 dnf5 -y autoremove
 dnf5 -y clean all
+rm -rfv /etc/.gitkeep /usr/.gitkeep
+rm -rfv /var /boot
+mkdir -pv /boot /var
 
 mkdir -pv /usr/share/rescue-nerd
 wget -O /usr/share/rescue-nerd/ventoy.tar.gz https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-linux.tar.gz

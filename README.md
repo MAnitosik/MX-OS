@@ -1,6 +1,6 @@
 # Mr? Ms? Wrong! MX is the right choice!
 
-**MX-OS is an opinionated OCI image created for personal use.**
+**MX-OS is an opinionated bootc image created for personal use.**
 
 **This image is not recommended for production systems or newbies.**
 
@@ -48,7 +48,7 @@ Secure Boot is not supported due to the custom kernel.
 
 ## Installation
 
-1. If you already have an OCI image installed, switch to MX-OS with:
+1. If you already have a bootc image installed, switch to MX-OS with:
 
 ```bash
 sudo bootc switch ghcr.io/manitosik/mx-os/mx-os:latest

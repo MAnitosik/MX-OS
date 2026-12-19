@@ -44,6 +44,8 @@ Layering is disabled by default.
 
 Only x86-64-v3 or later is supported.
 
+Secure Boot is not supported due to the custom kernel.
+
 ## Installation
 
 1. If you already have an OCI image installed, switch to MX-OS with:

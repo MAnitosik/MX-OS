@@ -5,6 +5,7 @@ set -xeuo pipefail
 dnf5 -y config-manager addrepo --from-repofile=https://negativo17.org/repos/fedora-multimedia.repo
 dnf5 -y copr enable ublue-os/packages
 dnf5 -y copr enable ublue-os/staging
+# dnf config-manager addrepo --from-repofile=https://negativo17.org/repos/fedora-nvidia.repo
 
 dnf5 -y install dnf-plugins-core
 dnf5 -y install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-gpg-keys terra-release terra-release-extras terra-release-mesa # terra-release-nvidia # terra-release-multimedia
@@ -26,9 +27,8 @@ dnf5 -y install brave-origin
 
 dnf5 -y install fastfetch micro zed git desktop-plus-bin lact obs-studio mediawriter gnome-boxes
 
-# dnf5 -y install ... # some steam deps
 # dnf5 -y install steam faugus-launcher protonplus
-# dnf5 -y install "https://github.com/hydralauncher/hydra/releases/download/v4.4.1/hydralauncher-4.4.1.x86_64.rpm" # piracy
+# dnf5 -y install "https://github.com/hydralauncher/hydra/releases/download/v4.4.3/hydralauncher-4.4.3.x86_64.rpm" # piracy
 
 export OLD_HOME=$HOME
 export HOME=/tmp/amneziavpn
@@ -52,6 +52,8 @@ dnf5 -y --allow-vendor-change install --allowerasing --from-repo=copr:copr.fedor
 dnf5 -y --allow-vendor-change do --allowerasing --from-repo=copr:copr.fedorainfracloud.org:bieszczaders:kernel-cachyos-addons --action=remove zram-generator-defaults systemd-oomd-defaults --action=install cachyos-settings
 dnf5 -y --allow-vendor-change install --allowerasing --from-repo=copr:copr.fedorainfracloud.org:bieszczaders:kernel-cachyos-addons scx-scheds scx-tools
 dnf5 -y --allow-vendor-change install --allowerasing --from-repo=copr:copr.fedorainfracloud.org:bieszczaders:kernel-cachyos-addons ananicy-cpp
+
+# dnf5 -y install ... # Nvidia drivers
 
 dnf5 -y remove firefox
 dnf5 -y autoremove

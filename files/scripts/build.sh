@@ -2,6 +2,10 @@
 
 set -xeuo pipefail
 
+dnf5 -y config-manager addrepo --from-repofile=https://negativo17.org/repos/fedora-multimedia.repo
+dnf5 -y copr enable ublue-os/packages
+dnf5 -y copr enable ublue-os/staging
+
 dnf5 -y install dnf-plugins-core
 dnf5 -y install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-gpg-keys terra-release terra-release-extras terra-release-mesa # terra-release-nvidia # terra-release-multimedia
 dnf5 -y copr enable ryanabx/cosmic-epoch

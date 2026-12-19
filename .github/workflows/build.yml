@@ -42,7 +42,9 @@ jobs:
           maximize_build_space: true
           # use_cache: true # a possible issue
       - name: Podman
-        run: sudo podman pull ghcr.io/manitosik/mx-os/mx-os:45
+        run: |
+          set -xeuo pipefail
+          sudo podman pull ghcr.io/manitosik/mx-os/mx-os:45
       - name: Build ISO
         id: build
         uses: ublue-os/titanoboa@main
@@ -51,18 +53,19 @@ jobs:
       - name: Rename and Checksum ISO
         id: rename
         run: |
+          set -xeuo pipefail
           mkdir -p output
-          ISO_NAME="MX-OS-$(date -u +%d%m%Y).iso"
-          mv "${{ steps.build.outputs.iso-dest }}" "output/${ISO_NAME}"
-          (cd output && sha256sum "${ISO_NAME}" | tee "${ISO_NAME}-CHECKSUM")
-          echo "iso_name=${ISO_NAME}" >> "$GITHUB_OUTPUT"
+          ARTIFACT_NAME="MX-OS-45-$(date -u +%Y%m%d)-${GITHUB_RUN_NUMBER}"
+          mv "${{ steps.build.outputs.iso-dest }}" "output/${ARTIFACT_NAME}.iso"
+          (cd output && sha256sum "${ARTIFACT_NAME}.iso" | tee "${ARTIFACT_NAME}.iso.sha256")
+          echo "artifact-name=${ARTIFACT_NAME}" >> "$GITHUB_OUTPUT"
       - name: Upload ISO
         uses: actions/upload-artifact@main
         with:
-         name: ${{ steps.rename.outputs.iso_name }}
+         name: ${{ steps.rename.outputs.artifact-name }}
          path: |
-          output/${{ steps.rename.outputs.iso_name }}
-          output/${{ steps.rename.outputs.iso_name }}-CHECKSUM
+          output/${{ steps.rename.outputs.artifact-name }}.iso
+          output/${{ steps.rename.outputs.artifact-name }}.iso.sha256
          if-no-files-found: warn
          retention-days: 30
          compression-level: 0

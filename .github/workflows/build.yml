@@ -49,20 +49,23 @@ jobs:
         with:
           image-ref: ghcr.io/manitosik/mx-os/mx-os:45
       - name: Rename and Checksum ISO
+        id: rename
         run: |
           mkdir -p output
-          mv ${{ steps.build.outputs.iso-dest }} output/MX-OS.iso
-          (cd output && sha256sum MX-OS.iso | tee MX-OS.iso-CHECKSUM)
+          ISO_NAME="MX-OS-$(date -u +%d%m%Y).iso"
+          mv "${{ steps.build.outputs.iso-dest }}" "output/${ISO_NAME}"
+          (cd output && sha256sum "${ISO_NAME}" | tee "${ISO_NAME}-CHECKSUM")
+          echo "iso_name=${ISO_NAME}" >> "$GITHUB_OUTPUT"
       - name: Upload ISO
         uses: actions/upload-artifact@main
         with:
-          name: MX-OS-ISO
-          path: |
-            output/MX-OS.iso
-            output/MX-OS.iso-CHECKSUM
-          if-no-files-found: warn
-          retention-days: 30
-          compression-level: 0
-          overwrite: true
-          include-hidden-files: true
-          archive: true
+         name: ${{ steps.rename.outputs.iso_name }}
+         path: |
+          output/${{ steps.rename.outputs.iso_name }}
+          output/${{ steps.rename.outputs.iso_name }}-CHECKSUM
+         if-no-files-found: warn
+         retention-days: 30
+         compression-level: 0
+         overwrite: true
+         include-hidden-files: true
+         archive: true

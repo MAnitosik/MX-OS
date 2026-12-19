@@ -42,12 +42,12 @@ jobs:
           maximize_build_space: true
           # use_cache: true # a possible issue
       - name: Podman
-        run: podman pull ghcr.io/manitosik/mx-os/mx-os:latest
+        run: sudo podman pull ghcr.io/manitosik/mx-os/mx-os:45
       - name: Build ISO
         id: build
         uses: ublue-os/titanoboa@main
         with:
-          image-ref: ghcr.io/manitosik/mx-os/mx-os:latest
+          image-ref: ghcr.io/manitosik/mx-os/mx-os:45
       - name: Rename and Checksum ISO
         run: |
           mkdir -p output

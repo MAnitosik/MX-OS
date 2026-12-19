@@ -36,7 +36,7 @@ Nvidia support is planned.
 
 The `hosts` file is optimized for **Russia**.
 
-`mitigations` and `selinux` are disabled by default.
+`selinux` is disabled by default.
 
 Be careful when overclocking a GPU with LACT.
 

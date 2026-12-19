@@ -41,6 +41,8 @@ jobs:
           max_layers: 256
           maximize_build_space: true
           # use_cache: true # a possible issue
+      - name: Podman
+        run: podman pull ghcr.io/manitosik/mx-os/mx-os:latest
       - name: Build ISO
         id: build
         uses: ublue-os/titanoboa@main

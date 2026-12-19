@@ -1,0 +1,11 @@
+label: MX-OS
+grub2:
+  default: 0
+  timeout: 10
+  entries:
+    - name: "MX-OS"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=MX-OS enforcing=0 rd.live.image"
+      initrd: "/images/pxeboot/initrd.img"
+    - name: "MX-OS (Basic Graphics)"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=MX-OS enforcing=0 rd.live.image nomodeset"
+      initrd: "/images/pxeboot/initrd.img"

@@ -21,7 +21,7 @@ jobs:
         run: |
           set -xeuo pipefail
           sudo podman run --pull always --rm ghcr.io/blue-build/cli:latest-installer | bash
-          ARTIFACT_NAME="MX-OS-45-$(date -u +%Y%m%d)-${$GITHUB_RUN_NUMBER}"
+          ARTIFACT_NAME="MX-OS-45-$(date -u +%Y%m%d)-${GITHUB_RUN_NUMBER}"
           sudo bluebuild generate-iso --iso-name "${ARTIFACT_NAME}.iso" image "ghcr.io/manitosik/mx-os/mx-os:45"
           echo "artifact-name=${ARTIFACT_NAME}" >> "${GITHUB_OUTPUT}"
           sha256sum "${ARTIFACT_NAME}.iso" | tee "${ARTIFACT_NAME}.iso.sha256"

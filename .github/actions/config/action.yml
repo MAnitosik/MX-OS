@@ -38,9 +38,9 @@ runs:
         fi
 
         REGISTRY=ghcr.io
-        REGISTRY_USER=${{ github.actor }}
-        IMAGE_PATH=${{ github.repository_owner }}
-        IMAGE_NAME=${{ github.event.repository.name }}
+        REGISTRY_USER=manitosik
+        IMAGE_PATH=manitosik
+        IMAGE_NAME=mx-os/mx-os
         PLATFORMS="amd64"
 
         echo "REGISTRY=${REGISTRY}" >> $GITHUB_OUTPUT

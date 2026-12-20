@@ -55,10 +55,6 @@ dnf5 -y --allow-vendor-change install --allowerasing --from-repo=copr:copr.fedor
 
 # dnf5 -y install ... # Nvidia drivers
 
-# a workaround for building ISO
-mkdir -pv /usr/lib/bootupd/updates
-cp -rv /usr/lib/efi/*/*/* /usr/lib/bootupd/updates
-
 dnf5 -y remove firefox
 dnf5 -y autoremove
 dnf5 -y clean all

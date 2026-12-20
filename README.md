@@ -66,7 +66,7 @@ sudo bootc switch --enforce-container-sigpolicy ghcr.io/manitosik/mx-os/mx-os:la
 sudo systemctl reboot
 ```
 
-Alternatively, download and install an ISO from GitHub Actions.
+Alternatively, download and install an ISO from GitHub Actions. - W.I.P
 
 2. After installing MX-OS, it is recommended to run:
 

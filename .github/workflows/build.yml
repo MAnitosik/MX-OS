@@ -41,34 +41,3 @@ jobs:
           max_layers: 256
           maximize_build_space: true
           # use_cache: true # a possible issue
-      - name: Podman
-        run: |
-          set -xeuo pipefail
-          sudo podman pull ghcr.io/manitosik/mx-os/mx-os:45
-      - name: Build ISO
-        id: build
-        uses: ublue-os/titanoboa@main
-        with:
-          image-ref: ghcr.io/manitosik/mx-os/mx-os:45
-      - name: Rename and Checksum ISO
-        id: rename
-        run: |
-          set -xeuo pipefail
-          mkdir -p output
-          ARTIFACT_NAME="MX-OS-45-$(date -u +%Y%m%d)-${GITHUB_RUN_NUMBER}"
-          mv "${{ steps.build.outputs.iso-dest }}" "output/${ARTIFACT_NAME}.iso"
-          (cd output && sha256sum "${ARTIFACT_NAME}.iso" | tee "${ARTIFACT_NAME}.iso.sha256")
-          echo "artifact-name=${ARTIFACT_NAME}" >> "$GITHUB_OUTPUT"
-      - name: Upload ISO
-        uses: actions/upload-artifact@main
-        with:
-         name: ${{ steps.rename.outputs.artifact-name }}
-         path: |
-          output/${{ steps.rename.outputs.artifact-name }}.iso
-          output/${{ steps.rename.outputs.artifact-name }}.iso.sha256
-         if-no-files-found: warn
-         retention-days: 30
-         compression-level: 0
-         overwrite: true
-         include-hidden-files: true
-         archive: true

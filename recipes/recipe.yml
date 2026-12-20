@@ -10,7 +10,7 @@ modules:
   - type: script
     snippets:
       - "rm -v /usr/share/plymouth/themes/spinner/watermark.png"
-      - "mkdir -p /boot/efi && cp -a /usr/lib/efi/*/*/EFI /boot/efi/" # needed for ISO creation
+      - "mkdir -p /boot/efi && cp -a /usr/lib/efi/*/*/EFI /boot/efi/" # needed for ISO
     scripts:
       - build.sh
   - type: files

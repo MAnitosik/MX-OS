@@ -55,6 +55,8 @@ dnf5 -y --allow-vendor-change install --allowerasing --from-repo=copr:copr.fedor
 
 # dnf5 -y install ... # Nvidia drivers
 
+dnf5 -y install dracut-live # needed for ISO
+
 dnf5 -y remove firefox
 dnf5 -y autoremove
 dnf5 -y clean all

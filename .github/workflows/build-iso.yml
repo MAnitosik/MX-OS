@@ -19,7 +19,7 @@ jobs:
         id: build
         shell: bash
         run: |
-          sudo bash <(curl -s https://raw.githubusercontent.com/blue-build/cli/main/install.sh)
+          sudo podman run --pull always --rm ghcr.io/blue-build/cli:latest-installer | bash
           ARTIFACT_NAME="MX-OS-45-$(date -u +%Y%m%d)-${github.run_number}"
           sudo bluebuild generate-iso --iso-name "${ARTIFACT_NAME}.iso" image "ghcr.io/manitosik/mx-os/mx-os:45"
           echo "artifact-name=${ARTIFACT_NAME}" >> "${GITHUB_OUTPUT}"

@@ -2,9 +2,9 @@
 
 set -xeuo pipefail
 
-dnf5 -y config-manager addrepo --from-repofile=https://negativo17.org/repos/fedora-multimedia.repo
-dnf5 -y copr enable ublue-os/packages
-dnf5 -y copr enable ublue-os/staging
+# dnf5 -y config-manager addrepo --from-repofile=https://negativo17.org/repos/fedora-multimedia.repo # enable later
+# dnf5 -y copr enable ublue-os/packages # enable later
+# dnf5 -y copr enable ublue-os/staging # enable later
 # dnf config-manager addrepo --from-repofile=https://negativo17.org/repos/fedora-nvidia.repo
 
 dnf5 -y install dnf-plugins-core

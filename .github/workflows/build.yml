@@ -35,7 +35,7 @@ jobs:
           registry_token: ${{ github.token }}
           pr_event_number: ${{ github.event.number }}
           verify_install: true
-          use_unstable_cli: false # seems like recent commits broke CLI, set to true later
+          use_unstable_cli: true
           skip_checkout: false
           chunkah: true
           max_layers: 256

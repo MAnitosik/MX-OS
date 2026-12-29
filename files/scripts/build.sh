@@ -33,7 +33,7 @@ dnf5 -y install fastfetch micro zed git desktop-plus-bin lact obs-studio mediawr
 export OLD_HOME=$HOME
 export HOME=/tmp/amneziavpn
 mkdir -pv "$HOME"
-wget -O /tmp/amneziavpn/AmneziaVPN.run https://github.com/amnezia-vpn/amnezia-client/releases/download/5.1.1.10/AmneziaVPN_5.1.1.10_linux_x64.run
+wget -O /tmp/amneziavpn/AmneziaVPN.run https://github.com/amnezia-vpn/amnezia-client/releases/download/5.1.2.1/AmneziaVPN_5.1.2.1_linux_x64.run
 chmod -v +x /tmp/amneziavpn/AmneziaVPN.run
 QT_QPA_PLATFORM=offscreen /tmp/amneziavpn/AmneziaVPN.run --accept-licenses --default-answer --confirm-command install
 rm -rfv /tmp/amneziavpn/AmneziaVPN.run "$HOME"
@@ -72,4 +72,3 @@ systemctl enable scx_loader
 systemctl enable ananicy-cpp
 
 # add zapret2, add proper comments to everything, add nvidia image, consider configuring hybrid graphics
-# https://github.com/actions/delete-package-versions, https://gitlab.com/rakuos/packages/rakuos/rakuos-forge

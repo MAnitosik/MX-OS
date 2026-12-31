@@ -2,7 +2,7 @@
 
 set -xeuo pipefail
 
-dnf5 -y config-manager addrepo --from-repofile=https://negativo17.org/repos/fedora-multimedia.repo
+dnf5 -y config-manager addrepo --from-repofile=https://raw.githubusercontent.com/MAnitosik/mx-os/refs/heads/main/data/fedora-multimedia.repo
 dnf5 -y copr enable ublue-os/packages
 dnf5 -y copr enable ublue-os/staging
 # dnf config-manager addrepo --from-repofile=https://negativo17.org/repos/fedora-nvidia.repo

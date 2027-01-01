@@ -32,13 +32,13 @@ dnf5 -y install fastfetch micro zed git desktop-plus-bin lact obs-studio mediawr
 
 export OLD_HOME=$HOME
 export HOME=/tmp/amneziavpn
-mkdir -pv "$HOME"
+mkdir -p "$HOME"
 wget -O /tmp/amneziavpn/AmneziaVPN.run https://github.com/amnezia-vpn/amnezia-client/releases/download/5.1.2.1/AmneziaVPN_5.1.2.1_linux_x64.run
-chmod -v +x /tmp/amneziavpn/AmneziaVPN.run
+chmod +x /tmp/amneziavpn/AmneziaVPN.run
 QT_QPA_PLATFORM=offscreen /tmp/amneziavpn/AmneziaVPN.run --accept-licenses --default-answer --confirm-command install
-rm -rfv /tmp/amneziavpn/AmneziaVPN.run "$HOME"
-ln -sfv /opt/AmneziaVPN/bin/AmneziaVPN /usr/bin/AmneziaVPN
-ln -sfv /opt/AmneziaVPN/bin/AmneziaVPN /usr/sbin/AmneziaVPN
+rm -rf /tmp/amneziavpn/AmneziaVPN.run "$HOME"
+ln -sf /opt/AmneziaVPN/bin/AmneziaVPN /usr/bin/AmneziaVPN
+ln -sf /opt/AmneziaVPN/bin/AmneziaVPN /usr/sbin/AmneziaVPN
 export HOME=$OLD_HOME
 export -n OLD_HOME
 unset OLD_HOME
@@ -58,9 +58,9 @@ dnf5 -y --allow-vendor-change install --allowerasing --from-repo=copr:copr.fedor
 dnf5 -y remove firefox
 dnf5 -y autoremove
 dnf5 -y clean all
-rm -rfv /etc/.gitkeep /usr/.gitkeep
+rm -rf /etc/.gitkeep /usr/.gitkeep
 
-mkdir -pv /usr/share/rescue-nerd
+mkdir -p /usr/share/rescue-nerd
 wget -O /usr/share/rescue-nerd/ventoy.tar.gz https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-linux.tar.gz
 wget -O /usr/share/rescue-nerd/main.zip https://github.com/igareck/vpn-configs-for-russia/archive/refs/heads/main.zip
 

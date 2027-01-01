@@ -5,10 +5,9 @@ set -xeuo pipefail
 dnf5 -y config-manager addrepo --from-repofile=https://negativo17.org/repos/fedora-multimedia.repo
 dnf5 -y copr enable ublue-os/packages
 dnf5 -y copr enable ublue-os/staging
-# dnf config-manager addrepo --from-repofile=https://negativo17.org/repos/fedora-nvidia.repo
 
 dnf5 -y install dnf-plugins-core
-dnf5 -y install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-gpg-keys terra-release terra-release-extras terra-release-mesa # terra-release-nvidia # terra-release-multimedia
+dnf5 -y install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-gpg-keys terra-release terra-release-extras terra-release-mesa # terra-release-multimedia
 dnf5 -y copr enable ryanabx/cosmic-epoch
 dnf5 -y config-manager addrepo --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
 dnf5 -y copr enable bieszczaders/kernel-cachyos-lto
@@ -51,8 +50,6 @@ dnf5 -y --allow-vendor-change install --allowerasing --from-repo=copr:copr.fedor
 dnf5 -y --allow-vendor-change do --allowerasing --from-repo=copr:copr.fedorainfracloud.org:bieszczaders:kernel-cachyos-addons --action=remove zram-generator-defaults systemd-oomd-defaults --action=install cachyos-settings
 dnf5 -y --allow-vendor-change install --allowerasing --from-repo=copr:copr.fedorainfracloud.org:bieszczaders:kernel-cachyos-addons scx-scheds scx-tools
 dnf5 -y --allow-vendor-change install --allowerasing --from-repo=copr:copr.fedorainfracloud.org:bieszczaders:kernel-cachyos-addons ananicy-cpp
-
-# dnf5 -y install ... # Nvidia drivers
 
 dnf5 -y remove firefox
 dnf5 -y autoremove

@@ -43,7 +43,6 @@ export HOME=$OLD_HOME
 export -n OLD_HOME
 unset OLD_HOME
 
-dnf5 -y install v2ray-geoip v2ray-domain-list-community
 dnf5 -y install v2raya
 
 dnf5 -y --allow-vendor-change remove kernel kernel-core kernel-modules kernel-modules-core kernel-modules-extra
